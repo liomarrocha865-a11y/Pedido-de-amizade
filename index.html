@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Alguém Especial</title>
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background: radial-gradient(circle, #4a0e17 0%, #1a0508 100%);
+            overflow: hidden;
+            position: relative;
+        }
+        body::before {
+            content: '❤️ ❤️ ❤️ ❤️ ❤️';
+            position: absolute;
+            font-size: 24px;
+            opacity: 0.15;
+            top: 10%;
+            width: 100%;
+            word-spacing: 50px;
+            text-align: center;
+            pointer-events: none;
+        }
+        .card {
+            background-color: #ffffff;
+            border-radius: 20px;
+            padding: 30px 20px;
+            width: 90%;
+            max-width: 360px;
+            text-align: center;
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+            border: 4px solid #ffffff;
+            z-index: 10;
+        }
+        .gif-container img {
+            width: 130px;
+            height: 130px;
+            object-fit: contain;
+            margin-bottom: 15px;
+        }
+        h2 {
+            color: #4a4a4a;
+            font-size: 20px;
+            margin: 10px 0;
+        }
+        p.subtexto {
+            color: #d93838;
+            font-size: 14px;
+            margin: 5px 0 20px 0;
+        }
+        .btn-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 15px;
+            margin-top: 20px;
+            height: 110px;
+            position: relative;
+        }
+        button {
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            cursor: pointer;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.15);
+        }
+        #btnSim {
+            background-color: #28a745;
+            color: white;
+            padding: 12px 60px;
+        }
+        #btnNao {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 40px;
+            transition: all 0.1s ease;
+        }
+        .hidden {
+            display: none !important;
+        }
+        .texto-sucesso {
+            color: #d93838;
+            font-weight: bold;
+            font-size: 18px;
+            line-height: 1.4;
+            margin: 10px 0;
+        }
+        .aviso-nao {
+            color: #b22222;
+            font-weight: bold;
+            font-size: 14px;
+            background-color: #ffe6e6;
+            padding: 8px;
+            border-radius: 5px;
+            margin-bottom: 10px;
+            border: 1px dashed #dc3545;
+        }
+        .paragrafo-sucesso {
+            color: #666;
+            font-size: 13px;
+            line-height: 1.5;
+            padding: 0 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- TELA 1: A PERGUNTA (ABRE DIRETO AQUI) -->
+    <div class="card" id="telaPergunta">
+        <div class="gif-container">
+            <img src="https://tenor.com" alt="Ursinho Milk & Mocha">
+        </div>
+        <h2>Você aceita ser minha namorada?</h2>
+        <p class="subtexto">Tem certeza?</p>
+        <div class="btn-group">
+            <button id="btnSim" onclick="respostaSim()">SIM</button>
+            <button id="btnNao" onmouseover="fugir()" ontouchstart="fugir()" onclick="fugir()">NÃO</button>
+        </div>
+    </div>
+
+    <!-- TELA 2: SUCESSO MODIFICADO -->
+    <div class="card hidden" id="telaSucesso">
+        <div class="gif-container">
+            <img src="https://tenor.com" alt="Abraço Milk e Mocha">
+        </div>
+        
+        <!-- Mensagem de aviso se ela tentou clicar no Não antes -->
+        <div id="puxaoDeOrelha" class="aviso-nao hidden">
+            Eu quero que tu se lasque por ter apertado no não, mas eu te perdoo! 💖
+        </div>
+
+        <div class="texto-sucesso">EBAAAAAAAAA! Você me fez a pessoa mais feliz do mundo! ❤️</div>
+        <p class="paragrafo-sucesso">Prometo te fazer sorrir todos os dias e cuidar de você com todo o meu amor. Mal posso esperar para vivermos nossa história juntos!</p>
+    </div>
+
+    <script>
+        // Variável para rastrear se o botão "Não" foi acionado
+        let tentouFugir = false;
+
+        function fugir() {
+            tentouFugir = true; // Registra que ela tentou recusar
+            const btnNao = document.getElementById('btnNao');
+            
+            const larguraTela = window.innerWidth;
+            const alturaTela = window.innerHeight;
+            
+            const larguraBotao = btnNao.offsetWidth;
+            const alturaBotao = btnNao.offsetHeight;
+            
+            const limiteX = larguraTela - larguraBotao - 25;
+            const limiteY = alturaTela - alturaBotao - 25;
+            
+            const novoX = Math.max(15, Math.floor(Math.random() * limiteX));
+            const novoY = Math.max(15, Math.floor(Math.random() * limiteY));
+            
+            btnNao.style.position = 'fixed';
+            btnNao.style.left = novoX + 'px';
+            btnNao.style.top = novoY + 'px';
+        }
+
+        function respostaSim() {
+            document.getElementById("telaPergunta").classList.add("hidden");
+            document.getElementById("telaSucesso").classList.remove("hidden");
+            
+            // Exibe a bronca divertida apenas se ela tiver tentado clicar no botão "Não" antes
+            if (tentouFugir) {
+                document.getElementById("puxaoDeOrelha").classList.remove("hidden");
+            }
+        }
+    </script>
+</body>
+</html>
